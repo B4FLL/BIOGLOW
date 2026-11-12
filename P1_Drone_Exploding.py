@@ -48,11 +48,11 @@ robot = DriveBase(front_left_wheel, front_right_wheel,
 #Turn on Gyro
 robot.use_gyro(True)
 
-# Starting position (210, 53), east (89.3°)
-robot.straight(950)
-robot.straight(-60)
-robot.turn(-29.3)
-robot.straight(147)
+# Starting position (211, 53), east (89.3°)
+robot.straight(875)
+robot.straight(-40)
+robot.turn(-29.2)
+robot.straight(100)
 robot.turn(30)
 robot.straight(-818)
 robot.turn(-45)
