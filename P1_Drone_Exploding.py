@@ -50,12 +50,17 @@ robot.use_gyro(True)
 
 # Starting position (211, 53), east (89.3°)
 robot.straight(820) #875
-robot.straight(-40)
-robot.turn(-29.2)
-robot.straight(150)
+robot.straight(-5) 
+robot.turn(-26.2)
+robot.straight(190)
+robot.straight(-60)
 robot.turn(-50)
-robot.turn(30)
-robot.straight(-818)
+robot.turn(43)
+# Nov 18 4001 Works 1 1 0 1 0 0 0 0 0 1 1 0 
+# Nov 18 4003 Works 1 1 0 0 0 0 0 0 1 1 1 0
+
+robot.turn(30) 
+robot.straight(-800) 
 robot.turn(-45)
 robot.straight(450)
 robot.straight(-500)
