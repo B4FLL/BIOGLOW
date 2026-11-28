@@ -13,8 +13,8 @@
 #
 # Left wheel motor          : Port A (COUNTERCLOCKWISE)
 # Right wheel motor         : Port E (CLOCKWISE)
-# Front attachment motor    : Port B - used in this run
-# Back attachment motor     : Port F - not used in this run
+# Right motor               : Port B - used in this run
+# Left motor                : Port F - not used in this run
 # Color sensor (top)        : Port C - picks this run from the color of a LEGO brick (Black = Run 1)
 # Color sensor (bottom)     : Port D - line following (not implemented yet)
 #
@@ -36,7 +36,7 @@
 from pybricks.tools import wait, hub_menu, StopWatch
 from pybricks.parameters import Stop
 
-def run(robot, front_attachment, back_attachment):
+def run(robot, right_motor, left_motor):
     # Create the stopwatch
     timer = StopWatch()
 
@@ -48,7 +48,7 @@ def run(robot, front_attachment, back_attachment):
 
     # Set current arm position as zero / home before starting
     # This makes sure all the angles below are measured from the same spot every time
-    front_attachment.reset_angle(0)
+    right_motor.reset_angle(0)
 
     # ---- DRIVE OUT TO THE MISSIONS ----
     # Drive forward 500mm out from home base
@@ -60,14 +60,14 @@ def run(robot, front_attachment, back_attachment):
     #   speed  : how fast the motor spins (max 1000)
     #   degrees: how far the motor rotates
     # 350° motor ÷ 2.78 = ~126° of actual arm movement
-    front_attachment.run_angle(850, -350)   # speed=850 (fast), degrees=-350 (drop down)
+    right_motor.run_angle(850, -350)   # speed=850 (fast), degrees=-350 (drop down)
 
     # Small turn right to fine tune alignment
     robot.turn(5)
 
     # Drop down ~11 more degrees to fully hook in
     # 30 motor degrees ÷ 2.78 = ~11 degrees of actual arm movement
-    front_attachment.run_angle(200, -30)   # slow speed for precision
+    right_motor.run_angle(200, -30)   # slow speed for precision
     wait(200)                              # let the arm fully settle before moving
 
     # Nudge back slightly to get into position
@@ -84,7 +84,7 @@ def run(robot, front_attachment, back_attachment):
 
     # Raise the arm back up #this clicks a bit
     # 500° motor ÷ 2.78 = ~180° of actual arm movement
-    front_attachment.run_angle(450, 500) #change from 500 for first number
+    right_motor.run_angle(450, 500) #change from 500 for first number
 
     # Drive back to reposition
     robot.settings(straight_speed=500)
@@ -95,11 +95,11 @@ def run(robot, front_attachment, back_attachment):
 
     # Drop the arm down
     # 650° motor ÷ 2.78 = ~234° of actual arm movement
-    front_attachment.run_angle(1000, -650)
+    right_motor.run_angle(1000, -650)
 
     # Swing the arm back
     # 450° motor ÷ 2.78 = ~162° of actual arm movement
-    front_attachment.run_angle(-1000, -450)
+    right_motor.run_angle(-1000, -450)
 
     # ---- RETURN HOME ----
     # Turn left to aim back toward home base

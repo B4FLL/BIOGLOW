@@ -12,18 +12,18 @@ hub.display.text("INIT")
 # ROBOT MOTOR SETUP:
 # Port A - Left wheel (COUNTERCLOCKWISE)
 # Port E - Right wheel (CLOCKWISE)
-# Port B - Front attachment
-# Port F - Back attachment
+# Port B - Right motor
+# Port F - Left motor
 # Port D - Color sensor (bottom) - line following (not implemented)
 # Port C - Color sensor (top) - mission select by lego color (not implemented)
 
 # Initialize drive motors
-left_motor = Motor(Port.A, positive_direction=Direction.COUNTERCLOCKWISE)
-right_motor = Motor(Port.E, positive_direction=Direction.CLOCKWISE)
+left_wheel = Motor(Port.A, positive_direction=Direction.COUNTERCLOCKWISE)
+right_wheel = Motor(Port.E, positive_direction=Direction.CLOCKWISE)
 
 # Initialize attachment motors
-front_attach = Motor(Port.B)
-back_attach = Motor(Port.F)
+right_motor = Motor(Port.B)
+left_motor = Motor(Port.F)
 
 # Initialize Xbox controller
 hub.display.text("CTRL")
@@ -33,7 +33,7 @@ wait(1000)
 # Drive base settings
 wheel_diameter = 56  # mm (small spike prime wheels)
 axle_track = 120     # mm (adjust if needed)
-drive_base = DriveBase(left_motor, right_motor, wheel_diameter, axle_track)
+drive_base = DriveBase(left_wheel, right_wheel, wheel_diameter, axle_track)
 drive_base.use_gyro(True)
 
 hub.display.text("READY")
@@ -79,23 +79,23 @@ while True:
         else:
             drive_base.stop()
         
-        # FRONT ATTACHMENT CONTROLS (Port B)
+        # RIGHT MOTOR CONTROLS (Port B)
         # A button = forward, B button = backward
         if Button.A in buttons:
-            front_attach.run(800)
+            right_motor.run(800)
         elif Button.B in buttons:
-            front_attach.run(-800)
+            right_motor.run(-800)
         else:
-            front_attach.stop()
+            right_motor.stop()
         
-        # BACK ATTACHMENT CONTROLS (Port F)
+        # LEFT MOTOR CONTROLS (Port F)
         # X button = forward, Y button = backward
         if Button.X in buttons:
-            back_attach.run(800)
+            left_motor.run(800)
         elif Button.Y in buttons:
-            back_attach.run(-800)
+            left_motor.run(-800)
         else:
-            back_attach.stop()
+            left_motor.stop()
         
         # Display speed on hub
         hub.display.number(int(speed_forward / 100))

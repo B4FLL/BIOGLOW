@@ -17,8 +17,8 @@ hub = PrimeHub()
 # ==========================================
 # Left wheel motor          : Port A (COUNTERCLOCKWISE)
 # Right wheel motor         : Port E (CLOCKWISE)
-# Front attachment motor    : Port B
-# Back attachment motor     : Port F
+# Right motor               : Port B
+# Left motor                : Port F
 # Color sensor (bottom)     : Port D - line following (not implemented)
 # Color sensor (top)        : Port C - mission select by lego color (not implemented)
 #
@@ -40,8 +40,8 @@ front_left_wheel  = Motor(Port.A, Direction.COUNTERCLOCKWISE)
 front_right_wheel = Motor(Port.E, Direction.CLOCKWISE)
 
 # ---- ATTACHMENT MOTORS ----
-front_attachment = Motor(Port.B)
-back_attachment  = Motor(Port.F)
+right_motor = Motor(Port.B)
+left_motor  = Motor(Port.F)
 
 # ---- COLOR SENSOR ----
 # Top sensor on Port C - reads the color of a LEGO brick to pick the mission
@@ -82,8 +82,8 @@ robot.use_gyro(True)
 def reset_robot():
     # Stop all motors immediately
     robot.stop()
-    front_attachment.stop()
-    back_attachment.stop()
+    right_motor.stop()
+    left_motor.stop()
 
     # robot.reset() wipes the gyro heading back to zero.
     # Without this, if you stop a mission halfway through,
@@ -107,7 +107,7 @@ def mission_0():
 def mission_1():
     reset_robot()
     import R1_Drone_Exploding
-    R1_Drone_Exploding.run(robot, front_attachment, back_attachment)
+    R1_Drone_Exploding.run(robot, right_motor, left_motor)
 
 def mission_2():
     reset_robot()
@@ -117,39 +117,39 @@ def mission_2():
 # def mission_3():
 #     reset_robot()
 #     import A3_Statue_Delivery_Canada
-#     A3_Statue_Delivery_Canada.run(robot, front_attachment, back_attachment)
+#     A3_Statue_Delivery_Canada.run(robot, right_motor, left_motor)
 #
 # def mission_4():
 #     reset_robot()
 #     import A4_Shipwreck
-#     A4_Shipwreck.run(robot, front_attachment, back_attachment)
+#     A4_Shipwreck.run(robot, right_motor, left_motor)
 #
 # def mission_5():
 #     reset_robot()
 #     import A5_Soil
-#     A5_Soil.run(robot, front_attachment, back_attachment)
+#     A5_Soil.run(robot, right_motor, left_motor)
 
 def mission_6():
     reset_robot()
     #Insert code for mission 6 here (Seeds of Renewal) if needed
     # import A6_Careful_Recovery_Mineshaft
-    # A6_Careful_Recovery_Mineshaft.run(robot, front_attachment, back_attachment)
+    # A6_Careful_Recovery_Mineshaft.run(robot, right_motor, left_motor)
 
 # def mission_7():
 #     reset_robot()
 #     import A7_Forum_Delivery
-#     A7_Forum_Delivery.run(robot, front_attachment, back_attachment)
+#     A7_Forum_Delivery.run(robot, right_motor, left_motor)
 #
 # def mission_8():
 #     reset_robot()
 #     import A3_Statue_Delivery_Alliance
-#     A3_Statue_Delivery_Alliance.run(robot, front_attachment, back_attachment)
+#     A3_Statue_Delivery_Alliance.run(robot, right_motor, left_motor)
 #
 # #Smashy Code in Case Needed
 # def mission_9():
 #     reset_robot()
 #     import A9_Smashy_Silo_Alliance_Backup
-#     A9_Smashy_Silo_Alliance_Backup.run(robot, front_attachment, back_attachment)
+#     A9_Smashy_Silo_Alliance_Backup.run(robot, right_motor, left_motor)
 
 # ==========================================
 # COLOR TO MISSION LOOKUP
@@ -255,7 +255,7 @@ while True:
         # Stop all motors and reset the gyro,
         # then fall back to the menu on the same mission.
         robot.stop()
-        front_attachment.stop()
-        back_attachment.stop()
+        right_motor.stop()
+        left_motor.stop()
         robot.reset()
         wait(1000)  # Same double press protection after a stop

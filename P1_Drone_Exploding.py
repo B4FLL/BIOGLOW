@@ -22,8 +22,8 @@ hub = PrimeHub()
 #Robot Info
 
 #front left motor wheel - port A
-#front attachment motor - port B
-#back attachment motor - port F
+#right motor - port B
+#left motor - port F
 #front right motor wheel - port E
 #color sensor - port D
 #color sensor - port C
@@ -38,8 +38,8 @@ front_left_wheel = Motor(Port.A, Direction.COUNTERCLOCKWISE)
 front_right_wheel = Motor(Port.E, Direction.CLOCKWISE)
 
 # ---- ATTACHMENT MOTORS ----
-front_attachment = Motor(Port.B)
-back_attachment = Motor(Port.F)
+right_motor = Motor(Port.B)
+left_motor = Motor(Port.F)
 
 # ---- DRIVE BASE ----
 robot = DriveBase(front_left_wheel, front_right_wheel,
@@ -49,18 +49,23 @@ robot = DriveBase(front_left_wheel, front_right_wheel,
 robot.use_gyro(True)
 
 # Starting position (211, 53), east (89.3°)
-robot.straight(820) #875
-robot.straight(-5) 
+#Drive Straight to the first mission (Drone Survey)
+robot.straight(825) #875 
 robot.turn(-26.2)
-robot.straight(190)
-robot.straight(-60)
-robot.turn(-50)
-robot.turn(43)
-# Nov 18 4001 Works 1 1 0 1 0 0 0 0 0 1 1 0 
-# Nov 18 4003 Works 1 1 0 0 0 0 0 0 1 1 1 0
+# robot.straight(150)
+# robot.straight(-60)
+# robot.turn(-45)
+# robot.turn(30)
+# ---------------- TEST LOG (1 = worked, 0 = failed) ----------------
+# Date    Robot  Change              Results                   Score
+# Nov 18  4001   Baseline            1 1 0 1 0 0 0 0 0 1 1 0    5/12  (42%)
+# Nov 18  4003   Baseline            1 1 0 0 0 0 0 0 1 1 1 0    5/12  (42%)
+# Nov 27  4001   T1: Adjusted turn   1 1 1 1 1 0 1 1 1 1 0 1   10/12  (83%)
+# Nov 27  4001   T2: Attachment fix                               -/12
+# -------------------------------------------------------------------
 
-robot.turn(30) 
-robot.straight(-800) 
-robot.turn(-45)
-robot.straight(450)
-robot.straight(-500)
+# robot.turn(30) 
+# robot.straight(-800) 
+# robot.turn(-45)
+# robot.straight(450)
+# robot.straight(-500)
