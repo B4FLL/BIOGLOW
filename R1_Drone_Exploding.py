@@ -1,116 +1,44 @@
 # ==========================================
-# RUN 1: DRONE SURVEY + EXPLODING SEEDS
+# RUN 1: DRONE SURVEY
 # ==========================================
-# This run scores 2 missions in one route:
 #   - Drone Survey    (Mission 01) : Drone no longer touching the mat        = 20 pts
 #       Bonus: LiDAR map completely flipped over AND scan marker
 #              at least partly in the survey area                         = +10 pts
-#   - Exploding Seeds (Mission 02) : Each seed no longer touching the stalk  = 10 pts each
-#                                              TOTAL = 30 pts + 10 per seed!
+#
+# Exploding Seeds (Mission 02) is its own run: R2_Exploding_Seeds.py
 #
 # ROBOT INFO
 # (Motors and drive base are set up in A_Main_Program.py and passed into run())
 #
-# Left wheel motor          : Port A (COUNTERCLOCKWISE)
-# Right wheel motor         : Port E (CLOCKWISE)
-# Right motor               : Port B - used in this run
-# Left motor                : Port F - not used in this run
-# Color sensor (top)        : Port C - picks this run from the color of a LEGO brick (Black = Run 1)
-# Color sensor (bottom)     : Port D - line following (not implemented yet)
+# Right motor               : Port B
+# Left motor                : Port F
+# Gyro                      : ON (set by reset_robot() in A_Main_Program.py)
 #
-# Wheel diameter  : 62.4 mm
-# Axle track      : 108.204 mm
-# Gyro            : OFF for this run, turned back ON at the end
-#
-# FRONT ARM GEAR SETUP: 12t → 20t → 12t → 20t (two reduction stages!)
-# Each stage: 20 ÷ 12 = 1.67
-# Total ratio: 1.67 × 1.67 = 2.78:1
-# Formula: motor degrees ÷ 2.78 = arm degrees
-# Example: 350° on motor ÷ 2.78 = ~126° of actual arm movement
-# The arm turns slower than the motor but with 2.78x more force - great for lifting!
-#
-# NOTE: The movements below are still last season's route and need to be
-# re-tuned for the Drone Survey and Exploding Seeds models.
+# NOTE: Route copied from P1_Drone_Survey.py. It was tuned with axle_track
+# 95.1, but the main program uses 108.204, so turns may need re-tuning.
 # ==========================================
 
-from pybricks.tools import wait, hub_menu, StopWatch
+from pybricks.tools import wait, StopWatch
 from pybricks.parameters import Stop
 
 def run(robot, right_motor, left_motor):
-    # Create the stopwatch
-    timer = StopWatch()
-
-    # Start/reset it
-    timer.reset()
-
-    #Turn off gyro for this route
-    robot.use_gyro(False)
-
-    # Set current arm position as zero / home before starting
-    # This makes sure all the angles below are measured from the same spot every time
-    right_motor.reset_angle(0)
-
-    # ---- DRIVE OUT TO THE MISSIONS ----
-    # Drive forward 500mm out from home base
-    robot.settings(straight_speed=500)
-    robot.straight(500)
-
-    # Drop the front arm down
-    # run_angle(speed, degrees)
-    #   speed  : how fast the motor spins (max 1000)
-    #   degrees: how far the motor rotates
-    # 350° motor ÷ 2.78 = ~126° of actual arm movement
-    right_motor.run_angle(850, -350)   # speed=850 (fast), degrees=-350 (drop down)
-
-    # Small turn right to fine tune alignment
+    # Starting position (211, 53), east (89.3°)
+    # Drive straight to the first mission (Drone Survey)
+    robot.straight(775) #875
+    robot.turn(-26.2)
+    robot.straight(30)
     robot.turn(5)
+    robot.straight(85)
+    robot.turn(-75)
+    robot.turn(75)
+    robot.settings(straight_speed=900, straight_acceleration=200, turn_rate=100, turn_acceleration=100)
+    robot.straight(-780)
 
-    # Drop down ~11 more degrees to fully hook in
-    # 30 motor degrees ÷ 2.78 = ~11 degrees of actual arm movement
-    right_motor.run_angle(200, -30)   # slow speed for precision
-    wait(200)                              # let the arm fully settle before moving
-
-    # Nudge back slightly to get into position
-    robot.settings(straight_speed=475)
-    robot.straight(-40)
-
-    # Drive back slowly while the arm is hooked in
-    robot.settings(straight_speed=225)
-    robot.straight(-150)
-
-    # Nudge forward slightly to unhook
-    robot.settings(straight_speed=475)
-    robot.straight(50)
-
-    # Raise the arm back up #this clicks a bit
-    # 500° motor ÷ 2.78 = ~180° of actual arm movement
-    right_motor.run_angle(450, 500) #change from 500 for first number
-
-    # Drive back to reposition
-    robot.settings(straight_speed=500)
-    robot.straight(-105)
-
-    # Turn left to line up the arm
-    robot.turn(-15)
-
-    # Drop the arm down
-    # 650° motor ÷ 2.78 = ~234° of actual arm movement
-    right_motor.run_angle(1000, -650)
-
-    # Swing the arm back
-    # 450° motor ÷ 2.78 = ~162° of actual arm movement
-    right_motor.run_angle(-1000, -450)
-
-    # ---- RETURN HOME ----
-    # Turn left to aim back toward home base
-    robot.turn(-25) #-40
-
-    # Drive back to home base at full speed
-    robot.settings(straight_speed=750)
-    robot.straight(-640, Stop.COAST)
-
-    #Turn Gyro Back On for Next Route
-    robot.use_gyro(True)
-
-    # Check how much time has passed (in milliseconds)
-    #print(timer.time())  # prints milliseconds e.g. 1500 = 1.5 seconds
+    # ---------------- TEST LOG (1 = worked, 0 = failed) ----------------
+    # Date    Robot  Change              Results                   Score
+    # Nov 18  4001   Baseline            1 1 0 1 0 0 0 0 0 1 1 0    5/12  (42%)
+    # Nov 18  4003   Baseline            1 1 0 0 0 0 0 0 1 1 1 0    5/12  (42%)
+    # Nov 27  4001   T1: Adjusted turn   1 1 1 1 1 0 1 1 1 1 0 1   10/12  (83%)
+    # Nov 27  4001   T2: Attachment fix
+    # Dec 2   4001   Change to the code  1                            -/12
+    # -------------------------------------------------------------------
