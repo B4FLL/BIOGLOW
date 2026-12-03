@@ -7,9 +7,9 @@ from pybricks.tools import wait, StopWatch
 hub = PrimeHub()
 
 # ==========================================
-# GRAND TREE
+# P7: ANT AND SHARK
 # ==========================================
-# This run does the Grand Tree mission.
+# This run does the Ant and Shark missions.
 #
 # NOTE: Every line marked TUNE is a placeholder. Enter values that you
 # have measured and tested on the mat.
@@ -47,22 +47,27 @@ robot.use_gyro(True)
 # ---- START ----
 # Starting position: TUNE (write the mat position and heading here)
 
-# 1. Drive to the Grand Tree
-robot.straight(725)            # TUNE: distance toward the Grand Tree
-robot.turn(-30)  
-robot.settings(straight_speed=900, straight_acceleration=200, turn_rate=100, turn_acceleration=100)
-robot.straight(75)            # TUNE: final approach
-robot.settings(straight_speed=300, straight_acceleration=200, turn_rate=100, turn_acceleration=100)
-robot.straight(75)  
-# 2. Do the mission with the attachment
+# 1. Ant
+robot.straight(575)
+robot.turn(-45)
+robot.straight(195)
+robot.turn(37)
+robot.straight(30)
+right_motor.run_angle(300,-120)
+robot.straight(-140)
+robot.straight(40)
+right_motor.run_angle(300,120)
+    # TUNE: motor, speed and angle
 # right_motor.run_angle(300, 90)    # TUNE: motor, speed and angle
 
-# 3. Back away
-robot.straight(0)            # TUNE: negative number backs up
+# 2. Shark
+# robot.turn(0)                  # TUNE: angle to face the Shark
+# robot.straight(300)            # TUNE: distance to the Shark
+# left_motor.run_angle(300, 90)     # TUNE: motor, speed and angle
 
-# 4. Return to base
-robot.turn(0)                # TUNE: face home
-robot.straight(0)            # TUNE: drive back to base
+# 3. Return to base
+# robot.turn(0)                  # TUNE: face home
+# robot.straight(-800)           # TUNE: drive back to base
 
 # ---------------- TEST LOG (1 = worked, 0 = failed) ----------------
 # Date    Robot  Change              Results                   Score

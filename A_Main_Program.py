@@ -27,11 +27,11 @@ hub = PrimeHub()
 #
 # COLOR TO MISSION MAP:
 # Yellow -> Run 0 : Extra Katydid
-# Black  -> Run 1 : Drone Survey (1), Exploding Seeds (2)
+# Black  -> Run 1 : Drone Survey (1)
 # Green  -> Run 2 : Flip the Rock (3), Lucky Leaves (4), Reaching Roots (5)
 # My Red -> Run 3 : 
 # Blue   -> Run 4 : 
-# White  -> Run 5 : 
+# White  -> Run 5 : Exploding Seeds (2)
 # Orange -> Run 6 : Seeds of Renewal (?)
 # ==========================================
 
