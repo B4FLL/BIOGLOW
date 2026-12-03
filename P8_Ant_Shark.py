@@ -7,9 +7,9 @@ from pybricks.tools import wait, StopWatch
 hub = PrimeHub()
 
 # ==========================================
-# GRAND TREE
+# P8: ANT AND SHARK (placeholder - copy of Grand Tree route)
 # ==========================================
-# This run does the Grand Tree mission.
+# This run will do the Ant and Shark missions.
 #
 # NOTE: Every line marked TUNE is a placeholder. Enter values that you
 # have measured and tested on the mat.
@@ -47,8 +47,8 @@ robot.use_gyro(True)
 # ---- START ----
 # Starting position: TUNE (write the mat position and heading here)
 
-# 1. Drive to the Grand Tree
-robot.straight(725)            # TUNE: distance toward the Grand Tree
+# 1. Drive to the Ant / Shark (placeholder)
+robot.straight(725)            # TUNE: distance toward the Ant / Shark
 robot.turn(-35)  
 robot.settings(straight_speed=900, straight_acceleration=200, turn_rate=100, turn_acceleration=100)
 robot.straight(75)            # TUNE: final approach

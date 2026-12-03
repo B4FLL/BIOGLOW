@@ -7,9 +7,9 @@ from pybricks.tools import wait, StopWatch
 hub = PrimeHub()
 
 # ==========================================
-# P7: ANT AND SHARK
+# P7: FUNGUS
 # ==========================================
-# This run does the Ant and Shark missions.
+# This run does the Fungus mission.
 #
 # NOTE: Every line marked TUNE is a placeholder. Enter values that you
 # have measured and tested on the mat.
@@ -47,22 +47,24 @@ robot.use_gyro(True)
 # ---- START ----
 # Starting position: TUNE (write the mat position and heading here)
 
-# 1. Ant
+# 1. Fungus
 robot.straight(575)
 robot.turn(-45)
 robot.straight(195)
 robot.turn(37)
 robot.straight(30)
-right_motor.run_angle(300,-120)
-robot.straight(-140)
-robot.straight(40)
+right_motor.run_angle(300,-160)
+robot.straight(100)
+robot.straight(-120)
 right_motor.run_angle(300,120)
+robot.straight(-100)
+
     # TUNE: motor, speed and angle
 # right_motor.run_angle(300, 90)    # TUNE: motor, speed and angle
 
-# 2. Shark
-# robot.turn(0)                  # TUNE: angle to face the Shark
-# robot.straight(300)            # TUNE: distance to the Shark
+# 2. Next mission
+# robot.turn(0)                  # TUNE: angle to face the next mission
+# robot.straight(300)            # TUNE: distance to the next mission
 # left_motor.run_angle(300, 90)     # TUNE: motor, speed and angle
 
 # 3. Return to base
