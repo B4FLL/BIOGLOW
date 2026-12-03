@@ -33,8 +33,8 @@ hub = PrimeHub()
 # Blue   -> Run 4 : Katydid + Reaching Roots (R4)
 # Orange -> Run 5 : Grand Tree (R5)
 # My Red -> Run 6 : Drive Across Board (R6)
-# White  -> Run 7 : Ant + Shark (R7)
-# (none) -> Run 8 : Fungus (R8) - menu only, no spare color
+# White  -> Run 7 : Fungus (R7)
+# (none) -> Run 8 : Ant + Shark (R8) - menu only, no spare color
 # ==========================================
 
 # ---- DRIVE MOTORS ----
@@ -138,13 +138,13 @@ def mission_6():
 
 def mission_7():
     reset_robot()
-    import R7_Ant_Shark
-    R7_Ant_Shark.run(robot, right_motor, left_motor)
+    import R7_Fungus
+    R7_Fungus.run(robot, right_motor, left_motor)
 
 def mission_8():
     reset_robot()
-    import R8_Fungus
-    R8_Fungus.run(robot, right_motor, left_motor)
+    import R8_Ant_Shark
+    R8_Ant_Shark.run(robot, right_motor, left_motor)
 
 # # ==========================================
 # # COLOR TO MISSION LOOKUP
@@ -179,7 +179,7 @@ def mission_8():
 #         print("Running: Mission 6 - Drive Across Board")
 #         mission_6()
 #     elif detected == Color.WHITE:
-#         print("Running: Mission 7 - Ant + Shark")
+#         print("Running: Mission 7 - Fungus")
 #         mission_7()
 #     else:
 #         print("Color not recognised! Got:", detected, "- flashing red")
