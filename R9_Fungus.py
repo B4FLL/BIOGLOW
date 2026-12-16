@@ -1,14 +1,13 @@
 # ==========================================
-# RUN 7: FUNGUS
+# RUN 9: FUNGUS
 # ==========================================
 #
 # ROBOT INFO
 # (Motors and drive base are set up in A_Main_Program.py and passed into run())
 #
-# MOTOR NOTE: this route came from the old "P7_ Ant_Shark.py", which had the
-# two attachment motors swapped (its "right_motor" was Port F). Names here
-# match A_Main_Program.py:
-#   old right_motor (Port F) -> left_motor here
+# MOTOR NOTE: P9_Fungus.py has the two attachment motors swapped
+# (its "right_motor" is Port F). Names here match A_Main_Program.py:
+#   P9 right_motor (Port F) -> left_motor here
 #
 # NOTE: Every line marked TUNE is a placeholder. Enter values that you
 # have measured and tested on the mat.
@@ -24,10 +23,11 @@ def run(robot, right_motor, left_motor):
     robot.straight(195)
     robot.turn(37)
     robot.straight(30)
-    left_motor.run_angle(300, -120)
-    robot.straight(-140)
-    robot.straight(40)
+    left_motor.run_angle(300, -160)
+    robot.straight(100)
+    robot.straight(-120)
     left_motor.run_angle(300, 120)
+    robot.straight(-100)
 
     # 2. Next mission
     # robot.turn(0)                  # TUNE: angle to face the next mission

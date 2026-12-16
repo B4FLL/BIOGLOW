@@ -1,7 +1,8 @@
 # ==========================================
-# RUN 6: DRIVE ACROSS THE BOARD
+# RUN 7: DRIVE ACROSS THE BOARD
 # ==========================================
 # Drives the robot straight across the board. No missions or attachments.
+# (Motors and drive base are set up in A_Main_Program.py and passed into run())
 #
 # NOTE: The distance is a starting guess and has to be
 # measured and tested on the mat.

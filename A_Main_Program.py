@@ -17,24 +17,22 @@ hub = PrimeHub()
 # ==========================================
 # Left wheel motor          : Port A (COUNTERCLOCKWISE)
 # Right wheel motor         : Port E (CLOCKWISE)
-# Right motor               : Port B
-# Left motor                : Port F
+# Front attachment motor    : Port B
+# Back attachment motor     : Port F
 # Color sensor (bottom)     : Port D - line following (not implemented)
 # Color sensor (top)        : Port C - mission select by lego color (not implemented)
 #
 # Wheel diameter  : 62.4 mm
 # Axle track      : 108.204 mm
 #
-# COLOR TO MISSION MAP (mission N runs file RN_*.py):
-# Black  -> Run 0 : Extra Katydid (not written yet)
-# Gray   -> Run 1 : Drone Survey + Exploding Seeds (R1)
-# Green  -> Run 2 : Exploding Seeds (R2)
-# Yellow -> Run 3 : Flip the Rock (R3)
-# Blue   -> Run 4 : Katydid + Reaching Roots (R4)
-# Orange -> Run 5 : Grand Tree (R5)
-# My Red -> Run 6 : Drive Across Board (R6)
-# White  -> Run 7 : Fungus (R7)
-# (none) -> Run 8 : Ant + Shark (R8) - menu only, no spare color
+# COLOR TO MISSION MAP:
+# Yellow -> Run 0 : Extra Katydid
+# Black  -> Run 1 : Drone Survey (1), Exploding Seeds (2)
+# Green  -> Run 2 : Flip the Rock (3), Lucky Leaves (4), Reaching Roots (5)
+# My Red -> Run 3 : 
+# Blue   -> Run 4 : 
+# White  -> Run 5 : 
+# Orange -> Run 6 : Seeds of Renewal (?)
 # ==========================================
 
 # ---- DRIVE MOTORS ----
@@ -42,12 +40,12 @@ front_left_wheel  = Motor(Port.A, Direction.COUNTERCLOCKWISE)
 front_right_wheel = Motor(Port.E, Direction.CLOCKWISE)
 
 # ---- ATTACHMENT MOTORS ----
-right_motor = Motor(Port.B)
-left_motor  = Motor(Port.F)
+front_attachment = Motor(Port.B)
+back_attachment  = Motor(Port.F)
 
-# # ---- COLOR SENSOR ----
-# # Top sensor on Port C - reads the color of a LEGO brick to pick the mission
-# color_sensor = ColorSensor(Port.C)
+# ---- COLOR SENSOR ----
+# Top sensor on Port C - reads the color of a LEGO brick to pick the mission
+color_sensor = ColorSensor(Port.C)
 
 # Define our custom red based on what OUR sensor actually reads
 # h=352 (red hue), s=92 (vivid), v=36 (our brightness in our lighting)
@@ -60,17 +58,17 @@ MY_BLUE = Color(h=217, s=87, v=46) or Color(h=217, s=88, v=46)
 MY_DARK_GRAY = Color(h=198, s=22, v=51) or Color(h=198, s=26, v=51)
 MY_ORANGE = Color(h=9, s=75, v=100)
 
-# # Only look for these specific colors - much more accurate than detecting all colors!
-# # This prevents confusion between similar colors under different lighting.
-# color_sensor.detectable_colors([
-#     MY_GREEN,
-#     MY_RED,
-#     MY_GRAY,
-#     MY_YELLOW,
-#     MY_BLUE,
-#     MY_ORANGE,
-#     Color.WHITE,
-# ])
+# Only look for these specific colors - much more accurate than detecting all colors!
+# This prevents confusion between similar colors under different lighting.
+color_sensor.detectable_colors([
+    MY_GREEN,
+    MY_RED,
+    MY_GRAY,
+    MY_YELLOW,
+    MY_BLUE,
+    MY_ORANGE,
+    Color.WHITE,
+])
 
 
 # ---- DRIVE BASE ----
@@ -84,8 +82,8 @@ robot.use_gyro(True)
 def reset_robot():
     # Stop all motors immediately
     robot.stop()
-    right_motor.stop()
-    left_motor.stop()
+    front_attachment.stop()
+    back_attachment.stop()
 
     # robot.reset() wipes the gyro heading back to zero.
     # Without this, if you stop a mission halfway through,
@@ -109,83 +107,91 @@ def mission_0():
 def mission_1():
     reset_robot()
     import R1_Drone_Exploding
-    R1_Drone_Exploding.run(robot, right_motor, left_motor)
+    R1_Drone_Exploding.run(robot, front_attachment, back_attachment)
 
 def mission_2():
     reset_robot()
-    import R2_Exploding_Seeds
-    R2_Exploding_Seeds.run(robot, right_motor, left_motor)
+    #Insert code for mission 2 here (Flip the Rock, Lucky Leaves, Reaching Roots) if needed 
 
-def mission_3():
-    reset_robot()
-    import R3_Flip_The_Rock
-    R3_Flip_The_Rock.run(robot, right_motor, left_motor)
-
-def mission_4():
-    reset_robot()
-    import R4_Katydid_Roots
-    R4_Katydid_Roots.run(robot, right_motor, left_motor)
-
-def mission_5():
-    reset_robot()
-    import R5_Grand_Tree
-    R5_Grand_Tree.run(robot, right_motor, left_motor)
+# ---- OLD SEASON MISSIONS (not used this year) ----
+# def mission_3():
+#     reset_robot()
+#     import A3_Statue_Delivery_Canada
+#     A3_Statue_Delivery_Canada.run(robot, front_attachment, back_attachment)
+#
+# def mission_4():
+#     reset_robot()
+#     import A4_Shipwreck
+#     A4_Shipwreck.run(robot, front_attachment, back_attachment)
+#
+# def mission_5():
+#     reset_robot()
+#     import A5_Soil
+#     A5_Soil.run(robot, front_attachment, back_attachment)
 
 def mission_6():
     reset_robot()
-    import R6_Drive_Across_Board
-    R6_Drive_Across_Board.run(robot, right_motor, left_motor)
+    #Insert code for mission 6 here (Seeds of Renewal) if needed
+    # import A6_Careful_Recovery_Mineshaft
+    # A6_Careful_Recovery_Mineshaft.run(robot, front_attachment, back_attachment)
 
-def mission_7():
-    reset_robot()
-    import R7_Fungus
-    R7_Fungus.run(robot, right_motor, left_motor)
-
-def mission_8():
-    reset_robot()
-    import R8_Ant_Shark
-    R8_Ant_Shark.run(robot, right_motor, left_motor)
-
-# # ==========================================
-# # COLOR TO MISSION LOOKUP
-# # ==========================================
-# # Hold a colored LEGO brick up to the top sensor.
-# # Scroll to "C" on the menu and press center to run that mission.
-# # If the color isn't recognised, the hub light flashes red.
+# def mission_7():
+#     reset_robot()
+#     import A7_Forum_Delivery
+#     A7_Forum_Delivery.run(robot, front_attachment, back_attachment)
 #
-# def run_by_color():
-#     detected = color_sensor.color()
-#     print("Color detected:", detected)  # Prints to computer console instantly
+# def mission_8():
+#     reset_robot()
+#     import A3_Statue_Delivery_Alliance
+#     A3_Statue_Delivery_Alliance.run(robot, front_attachment, back_attachment)
 #
-#     if detected == Color.BLACK:
-#         print("Running: Mission 0 - Extra Katydid")
-#         mission_0()
-#     elif detected == MY_GRAY:
-#         print("Running: Mission 1 - Drone Survey + Exploding Seeds")
-#         mission_1()
-#     elif detected == MY_GREEN:
-#         print("Running: Mission 2 - Exploding Seeds")
-#         mission_2()
-#     elif detected == MY_YELLOW:
-#         print("Running: Mission 3 - Flip the Rock")
-#         mission_3()
-#     elif detected == MY_BLUE:
-#         print("Running: Mission 4 - Katydid + Reaching Roots")
-#         mission_4()
-#     elif detected == MY_ORANGE:
-#         print("Running: Mission 5 - Grand Tree")
-#         mission_5()
-#     elif detected == MY_RED:
-#         print("Running: Mission 6 - Drive Across Board")
-#         mission_6()
-#     elif detected == Color.WHITE:
-#         print("Running: Mission 7 - Fungus")
-#         mission_7()
-#     else:
-#         print("Color not recognised! Got:", detected, "- flashing red")
-#         hub.light.on(Color.RED)
-#         wait(500)
-#         hub.light.off()
+# #Smashy Code in Case Needed
+# def mission_9():
+#     reset_robot()
+#     import A9_Smashy_Silo_Alliance_Backup
+#     A9_Smashy_Silo_Alliance_Backup.run(robot, front_attachment, back_attachment)
+
+# ==========================================
+# COLOR TO MISSION LOOKUP
+# ==========================================
+# Hold a colored LEGO brick up to the top sensor.
+# Scroll to "C" on the menu and press center to run that mission.
+# If the color isn't recognised, the hub light flashes red.
+
+def run_by_color():
+    detected = color_sensor.color()
+    print("Color detected:", detected)  # Prints to computer console instantly
+
+    if detected == Color.BLACK:
+        print("Running: Mission 0 - Heavy Lifting with Smashy")
+        mission_0()
+    elif detected == MY_GRAY:
+        print("Running: Mission 1 - Marky Mark")
+        mission_1()
+    elif detected == MY_GREEN:
+        print("Running: Mission 2 - Angler")
+        mission_2()
+    # ---- OLD SEASON COLORS (not used this year) ----
+    # elif detected == MY_YELLOW:
+    #     print("Running: Mission 4 - Statue")
+    #     mission_3()
+    # elif detected == MY_BLUE:
+    #     print("Running: Mission 5 - Shipwrek")
+    #     mission_4()
+    # elif detected == MY_DARK_GRAY:
+    #     print("Running: Mission 6 - Soil")
+    #     mission_5()
+    # elif detected == Color.WHITE:
+    #     print("Running: Mission 7 - Careful Recovery / Mineshaft")
+    #     mission_6()
+    # elif detected == MY_ORANGE:
+    #     print("Running: Mission 8 - Forum Delivery")
+    #     mission_7()
+    else:
+        print("Color not recognised! Got:", detected, "- flashing red")
+        hub.light.on(Color.RED)
+        wait(500)
+        hub.light.off()
 
 # ==========================================
 # MAIN LOOP
@@ -193,20 +199,20 @@ def mission_8():
 # HOW TO USE:
 #   STOP  -> Press the CENTER button on the hub during any run
 #   GO    -> The menu comes back automatically after each mission.
-#            Scroll to a number and press center to run that mission.
-#            (Color mode "C" is disabled - no color sensor.)
+#            Scroll to "C" and press center for color mode,
+#            or scroll to a number and press center for manual mode.
 #
 # DOUBLE PRESS FIX: After every mission there is a 1 second pause
 # before the menu appears. This stops accidental double presses
 # from immediately launching the next mission!
 
-selected = "1"  # Start on mission 1 (color mode "C" is off - no color sensor)
+selected = "C"  # Start on color mode by default
 
 while True:
 
-    # "C" = color sensor mode (disabled - no color sensor), numbers = manual
-    # all_options = ["C", "0", "1", "2", "3", "4", "5", "6", "7", "8"]
-    all_options = ["0", "1", "2", "3", "4", "5", "6", "7", "8"]
+    # "C" = color sensor mode, numbers = manual fallback
+    # all_options = ["C", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]  # old season
+    all_options = ["C", "0", "1", "2", "6"]
     idx = all_options.index(selected)
     ordered = all_options[idx:] + all_options[:idx]
 
@@ -217,27 +223,28 @@ while True:
     try:
         selected = hub_menu(*ordered)
 
-        # if selected == "C":
-        #     run_by_color()
-        # elif selected == "0":
-        if selected == "0":
+        if selected == "C":
+            run_by_color()
+        elif selected == "0":
             mission_0()
         elif selected == "1":
             mission_1()
         elif selected == "2":
             mission_2()
-        elif selected == "3":
-            mission_3()
-        elif selected == "4":
-            mission_4()
-        elif selected == "5":
-            mission_5()
+        # elif selected == "3":
+        #     mission_3()
+        # elif selected == "4":
+        #     mission_4()
+        # elif selected == "5":
+        #     mission_5()
         elif selected == "6":
             mission_6()
-        elif selected == "7":
-            mission_7()
-        elif selected == "8":
-            mission_8()
+        # elif selected == "7":
+        #     mission_7()
+        # elif selected == "8":
+        #     mission_8()
+        # elif selected == "9":
+        #     mission_9()
 
         # Wait 1 second after mission finishes before showing menu again
         # This prevents accidental double presses from relaunching the mission!
@@ -248,7 +255,7 @@ while True:
         # Stop all motors and reset the gyro,
         # then fall back to the menu on the same mission.
         robot.stop()
-        right_motor.stop()
-        left_motor.stop()
+        front_attachment.stop()
+        back_attachment.stop()
         robot.reset()
         wait(1000)  # Same double press protection after a stop

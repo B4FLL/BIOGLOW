@@ -2,15 +2,15 @@
 # RUN 8: ANT AND SHARK
 # ==========================================
 # NOTE: This route is currently just a copy of the Grand Tree route
-# (placeholder, from the old P8_Fungus.py). Replace it with the real
+# (placeholder, from P8_Ant_Shark.py). Replace it with the real
 # Ant and Shark route once it is written.
 #
 # ROBOT INFO
 # (Motors and drive base are set up in A_Main_Program.py and passed into run())
 #
-# MOTOR NOTE: the old P8_Fungus.py had the two attachment motors
+# MOTOR NOTE: P8_Ant_Shark.py has the two attachment motors
 # swapped (its "right_motor" was Port F). Names here match A_Main_Program.py:
-#   old right_motor (Port F) -> left_motor here
+#   P8 right_motor (Port F) -> left_motor here
 #
 # NOTE: Every line marked TUNE is a placeholder. Enter values that you
 # have measured and tested on the mat.
