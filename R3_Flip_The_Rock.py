@@ -19,6 +19,7 @@ def run(robot, right_motor, left_motor):
     # Starting position: TUNE (write the mat position and heading here)
 
     # 1. Drive to the rock
+    robot.settings(straight_speed=1000, straight_acceleration=1000, turn_rate=1000, turn_acceleration=1000)
     robot.straight(500)          # TUNE: distance to the rock
     robot.turn(0)                # TUNE: angle to face the rock
 

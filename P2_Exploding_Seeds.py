@@ -49,7 +49,8 @@ robot.use_gyro(True)
 # ---------------- TEST LOG (1 = worked, 0 = failed) ----------------
 # Date    Robot  Change              Results                   Score
 # -------------------------------------------------------------------
+
 robot.straight(450)
 right_motor.run_angle(500, 180, wait=False)  # start the arm, don't wait for it to finish
 robot.settings(straight_speed=800)            # fast (mm/s)
-robot.straight(-450)                         # drive back while the arm is turning
+robot.straight(-480)                         # drive back while the arm is turning

@@ -50,6 +50,7 @@ robot.use_gyro(True)
 
 # Starting position (211, 53), east (89.3°)
 #Drive Straight to the first mission (Drone Survey)
+robot.settings(straight_speed=1000, straight_acceleration=1000, turn_rate=1000, turn_acceleration=1000)
 robot.straight(775) #875 
 robot.turn(-26.2)
 robot.straight(30)
@@ -57,8 +58,9 @@ robot.turn(5)
 robot.straight(85)
 robot.turn(-75)
 robot.turn(75)
-robot.settings(straight_speed=900, straight_acceleration=200, turn_rate=100, turn_acceleration=100)
 robot.straight(-780) 
+right_motor.run_angle(500, -180, wait=False)  # start the arm, don't wait for it to finish
+
 # ---------------- TEST LOG (1 = worked, 0 = failed) ----------------
 # Date    Robot  Change              Results                   Score
 # Nov 18  4001   Baseline            1 1 0 1 0 0 0 0 0 1 1 0    5/12  (42%)

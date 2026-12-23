@@ -48,9 +48,9 @@ robot.use_gyro(True)
 # Starting position: TUNE (write the mat position and heading here)
 
 # 1. Drive to the Grand Tree
+robot.settings(straight_speed=900, straight_acceleration=200, turn_rate=100, turn_acceleration=100)
 robot.straight(725)            # TUNE: distance toward the Grand Tree
 robot.turn(-35)  
-robot.settings(straight_speed=900, straight_acceleration=200, turn_rate=100, turn_acceleration=100)
 robot.straight(75)            # TUNE: final approach
 robot.settings(straight_speed=300, straight_acceleration=200, turn_rate=100, turn_acceleration=100)
 robot.straight(125)  
