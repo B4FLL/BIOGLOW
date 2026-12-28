@@ -42,18 +42,18 @@ robot = DriveBase(front_left_wheel, front_right_wheel,
                        wheel_diameter=62.4, axle_track=95.1)
 
 #Turn on Gyro
-robot.use_gyro(True)
+robot.use_gyro(False)
 
 # ---- START ----
 # Starting position: TUNE (write the mat position and heading here)
 
 # 1. Drive to the Grand Tree
-robot.settings(straight_speed=900, straight_acceleration=200, turn_rate=100, turn_acceleration=100)
+robot.settings(straight_speed=1000, straight_acceleration=1000, turn_rate=100, turn_acceleration=100)
 robot.straight(725)            # TUNE: distance toward the Grand Tree
 robot.turn(-35)  
-robot.straight(75)            # TUNE: final approach
+robot.straight(80)         # TUNE: final approach
 robot.settings(straight_speed=300, straight_acceleration=200, turn_rate=100, turn_acceleration=100)
-robot.straight(125)  
+robot.straight(127)  
 # 2. Do the mission with the attachment
 # right_motor.run_angle(300, 90)    # TUNE: motor, speed and angle
 
