@@ -7,9 +7,9 @@ from pybricks.tools import wait, StopWatch
 hub = PrimeHub()
 
 # ==========================================
-# GRAND TREE
+# P7: FUNGUS
 # ==========================================
-# This run does the Grand Tree mission.
+# This run does the Fungus mission.
 #
 # NOTE: Every line marked TUNE is a placeholder. Enter values that you
 # have measured and tested on the mat.
@@ -42,27 +42,34 @@ robot = DriveBase(front_left_wheel, front_right_wheel,
                        wheel_diameter=62.4, axle_track=95.1)
 
 #Turn on Gyro
-robot.use_gyro(False)
+robot.use_gyro(True)
 
 # ---- START ----
 # Starting position: TUNE (write the mat position and heading here)
 
-# 1. Drive to the Grand Tree
-robot.settings(straight_speed=1000, straight_acceleration=1000, turn_rate=100, turn_acceleration=100)
-robot.straight(725)            # TUNE: distance toward the Grand Tree
-robot.turn(-35)  
-robot.straight(80)         # TUNE: final approach
-robot.settings(straight_speed=300, straight_acceleration=200, turn_rate=100, turn_acceleration=100)
-robot.straight(127)  
-# 2. Do the mission with the attachment
+# 1. Fungus
+robot.straight()
+robot.turn(-43)
+robot.straight(194)
+robot.turn(38)
+robot.straight(31)
+right_motor.run_angle(301,-161)
+robot.straight(101)
+robot.straight(-119)
+right_motor.run_angle(301,119)
+robot.straight(-101)
+
+    # TUNE: motor, speed and angle
 # right_motor.run_angle(300, 90)    # TUNE: motor, speed and angle
 
-# 3. Back away
-robot.straight(-225)            # TUNE: negative number backs up
+# 2. Next mission
+# robot.turn(0)                  # TUNE: angle to face the next mission
+# robot.straight(300)            # TUNE: distance to the next mission
+# left_motor.run_angle(300, 90)     # TUNE: motor, speed and angle
 
-# 4. Return to base
-robot.turn(45)                # TUNE: face home
-robot.straight(-650)            # TUNE: drive back to base
+# 3. Return to base
+# robot.turn(0)                  # TUNE: face home
+# robot.straight(-800)           # TUNE: drive back to base
 
 # ---------------- TEST LOG (1 = worked, 0 = failed) ----------------
 # Date    Robot  Change              Results                   Score
