@@ -51,16 +51,24 @@ robot.use_gyro(False)
 robot.settings(straight_speed=1000, straight_acceleration=1000, turn_rate=100, turn_acceleration=100)
 robot.straight(325)            # TUNE: distance toward the Grand Tree
 robot.turn(45)
-robot.straight(500)
+robot.straight(425)
 robot.turn(-44)
 robot.settings(straight_speed=300, straight_acceleration=300, turn_rate=100, turn_acceleration=100)
-robot.straight(100)  
-right_motor.run_angle(500, 175)
+robot.straight(240)  
+right_motor.run_angle(900, 100)
 robot.settings(straight_speed=1000, straight_acceleration=1000, turn_rate=100, turn_acceleration=100)
+robot.straight(50)
+robot.turn(45) 
+robot.straight(-50)
+robot.turn(15) 
+robot.straight(-200)
+robot.turn(45)
+robot.straight(-500)
+
 
 # right_motor.run_angle(300, 90)    # TUNE: motor, speed and angle
 
 # ---------------- TEST LOG (1 = worked, 0 = failed) ----------------
 # Date    Robot  Change              Results                   Score
-#
+# 12/29/2026   4001    attachment change  1 0
 # -------------------------------------------------------------------
