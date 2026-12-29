@@ -54,16 +54,14 @@ robot.turn(45)
 robot.straight(425)
 robot.turn(-44)
 robot.settings(straight_speed=300, straight_acceleration=300, turn_rate=100, turn_acceleration=100)
-robot.straight(240)  
-right_motor.run_angle(900, 100)
+robot.straight(250)  
+# right_motor.run_angle(300, 125)
+# robot.straight(-70)
+# robot.straight(10)
+robot.turn(50)
 robot.settings(straight_speed=1000, straight_acceleration=1000, turn_rate=100, turn_acceleration=100)
-robot.straight(50)
-robot.turn(45) 
-robot.straight(-50)
-robot.turn(15) 
-robot.straight(-200)
-robot.turn(45)
-robot.straight(-500)
+robot.straight(-900)
+
 
 
 # right_motor.run_angle(300, 90)    # TUNE: motor, speed and angle
