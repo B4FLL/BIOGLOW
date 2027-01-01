@@ -48,17 +48,21 @@ robot.use_gyro(False)
 # Starting position: TUNE (write the mat position and heading here)
 
 # 1. Drive to the Grand Tree
+right_motor.run_angle(300, 20)
 robot.settings(straight_speed=1000, straight_acceleration=1000, turn_rate=100, turn_acceleration=100)
 robot.straight(325)            # TUNE: distance toward the Grand Tree
 robot.turn(45)
-robot.straight(425)
+robot.straight(441)
 robot.turn(-44)
 robot.settings(straight_speed=300, straight_acceleration=300, turn_rate=100, turn_acceleration=100)
-robot.straight(250)  
-# right_motor.run_angle(300, 125)
-# robot.straight(-70)
-# robot.straight(10)
+robot.straight(280) 
+robot.straight(-180) 
+robot.straight(280) 
+right_motor.run_angle(300, 40)
+#robot.straight(-70)
+#robot.straight(10)
 robot.turn(50)
+right_motor.run_angle(-300, 40)
 robot.settings(straight_speed=1000, straight_acceleration=1000, turn_rate=100, turn_acceleration=100)
 robot.straight(-900)
 
@@ -69,4 +73,5 @@ robot.straight(-900)
 # ---------------- TEST LOG (1 = worked, 0 = failed) ----------------
 # Date    Robot  Change              Results                   Score
 # 12/29/2026   4001    attachment change  1 0
+# 1/1/2027   4001    0 0 1 1 0 0
 # -------------------------------------------------------------------
